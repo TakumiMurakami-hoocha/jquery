@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -9,13 +10,94 @@
   <link rel="stylesheet" href="./css/style.css">
   <title>Document</title>
 </head>
+
 <body>
   <div class="wrapper" id="wrapper">
     <button type="button" class="btn search-btn" id="pokemon_search">ポケモンを探す</button>
   </div>
   <script src="../../common/js/jquery.js"></script>
   <script>
-    // 回答はここに書いてね
+    let indexHtml = `<button type="button" class="btn search-btn" id="pokemon_search">ポケモンを探す</button>`;
+    let encountHtml =
+      `
+  <p class="name"></p>
+  <div>
+    <img class="img" src="" alt="">
+  </div>
+  <div>
+    <button class="btn" id="catch">捕まえる</button>
+    <button class="btn" data-js="reset">逃げる</button>
+  </div>
+`;
+
+    let doneHtml =
+      `
+    <p class="name">ゲットしました</p>
+    <div>
+      <img class="img" src="" alt="">
+    </div>
+    <button class="btn" data-js="reset">戻る</button>
+  `;
+    let failHtml =
+      `
+    <p class="text">逃げられてしまった...</p>
+    <button class="btn mt" data-js="reset">戻る</button>
+  `;
+
+    // event
+    $(document).on('click', '#pokemon_search', function () {
+      getData();
+    });
+
+    $(document).on('click', '#catch', function () {
+      getChance();
+    });
+
+    $(document).on('click', '[data-js="reset"]', function () {
+      $('#wrapper').html(indexHtml);
+    });
+
+    // function
+    function getData() {
+
+      let random = Math.floor(Math.random() * 151) + 1;
+      $.ajax({
+        url: `https://pokeapi.co/api/v2/pokemon/${random}`,
+        method: 'GET'
+      }).done(function (res) {
+        $('#wrapper').html(encountHtml);
+        $('.img').attr('src', res.sprites.front_default);
+        getName(random);
+      }).fail(function (err) {
+      });
+    }
+    function getName(random) {
+      $.ajax({
+        url: `https://pokeapi.co/api/v2/pokemon-species/${random}/`,
+        method: 'GET'
+      }).done(function (res) {
+        $('.name').text(res.names.find(n => n.language.name === 'ja-Hrkt').name)
+      }).fail(function (err) {
+      });
+    }
+
+    function getChance() {
+      $.ajax({
+        url: 'https://pokeapi.co/api/v2/item/4',
+        method: 'GET'
+      }).done(function (res) {
+        let random = Math.random();
+        if (random > 0.5) {
+          $('#wrapper').html(doneHtml);
+          $('.img').attr('src', res.sprites.default);
+        } else {
+          $('#wrapper').html(failHtml);
+        }
+      }).fail(function (err) {
+      });
+    }
+
   </script>
 </body>
+
 </html>
