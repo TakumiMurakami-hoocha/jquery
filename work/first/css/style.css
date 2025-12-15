@@ -3,21 +3,26 @@
   clear: both;
   content: '';
 }
+
 .wrapper {
   padding: 20px;
 }
+
 .title {
   font-size: 50px;
 }
+
 .sub-title {
   margin: 40px 0 20px;
   font-size: 30px;
 }
+
 .question {
   padding: 40px 20px;
   text-align: center;
   background-color: #fff;
 }
+
 .btn {
   display: inline-block;
   padding: 10px;
@@ -29,17 +34,21 @@
   box-sizing: border-box;
   cursor: pointer;
 }
-.btn + .btn {
+
+.btn+.btn {
   margin-top: 20px;
 }
+
 .list {
   margin: 0 auto;
   width: 300px;
 }
-.list + .list {
+
+.list+.list {
   margin-top: 40px;
 }
-.list > li {
+
+.list>li {
   padding: 10px;
   color: #fff;
   text-align: center;
@@ -48,9 +57,11 @@
   box-sizing: border-box;
   cursor: pointer;
 }
-.list > li:first-child {
+
+.list>li:first-child {
   border-top: none;
 }
+
 .large {
-  font-size:30px;
+  font-size: 30px;
 }

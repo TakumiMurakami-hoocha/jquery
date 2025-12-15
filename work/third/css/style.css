@@ -3,15 +3,18 @@
   clear: both;
   content: '';
 }
+
 .wrapper {
   padding: 20px;
 }
+
 .nav {
   margin: 0 auto;
   width: 100%;
   max-width: 600px;
 }
-.nav > li {
+
+.nav>li {
   float: left;
   width: 33.333%;
   font-size: 14px;
@@ -22,15 +25,19 @@
   box-sizing: border-box;
   cursor: pointer;
 }
-.nav > li:first-child {
+
+.nav>li:first-child {
   border-left: none;
 }
-.nav > li:last-child {
+
+.nav>li:last-child {
   color: #000;
 }
+
 .is-hidden {
   display: none;
 }
+
 .contents {
   margin: 0 auto;
   width: 100%;
@@ -41,18 +48,23 @@
   box-sizing: border-box;
   color: #fff;
 }
-.contents > li {
+
+.contents>li {
   padding: 30px;
 }
-.contents > li:last-child {
+
+.contents>li:last-child {
   color: #333;
 }
+
 .is-pink {
   background-color: #ffa2b5;
 }
+
 .is-green {
   background-color: #7dcec5;
 }
+
 .is-yellow {
   background-color: #ffe45f;
 }
